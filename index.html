@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(to bottom,#ffd6e8,#fff0f5);
+  font-family:'Dancing Script',cursive;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* Pages */
+.page{
+  display:none;
+  padding:30px;
+  height:100vh;
+  overflow-y:auto;
+}
+
+.active{
+  display:block;
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.no{
+  background:gray;
+  position:relative;
+}
+
+/* Message Box */
+.message-box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+  to{ transform:translateY(-120vh); opacity:0; }
+}
+
+/* Falling petals */
+.petal{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation:fall 8s linear forwards;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>❤️ Happy Valentine’s Day ❤️</h1>
+  <h2>My Love 🤍</h2>
+  <button onclick="nextPage()">Open 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Will You Be My Valentine? 💕</h1>
+  <button onclick="nextPage()">YES 💖</button>
+  <button class="no" onmouseover="runAway(this)">NO 💔</button>
+</div>
+
+<!-- PAGE 3 (MESSAGE ONLY) -->
+<div class="page">
+  <h1>💌 A Message For You 💖</h1>
+
+  <div class="message-box">
+    <p>
+      From the moment you entered my life,<br><br>
+      everything became brighter and more meaningful.<br><br>
+      You are my happiness, my comfort,<br>
+      my safe place, and my favorite person. ❤️<br><br>
+      Thank you for loving me the way you do.<br>
+      I am so lucky to call you mine. 💕
+    </p>
+  </div>
+
+  <button onclick="nextPage()">Next 💞</button>
+</div>
+
+<!-- PAGE 4 (FINAL PAGE) -->
+<div class="page">
+  <h1>💖 I Love You So Much 💖</h1>
+  <h2>Forever Your Valentine 🤍</h2>
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage(){
+  pages[current].classList.remove("active");
+  current++;
+  if(current < pages.length){
+    pages[current].classList.add("active");
+  }
+}
+
+/* Run away NO button */
+function runAway(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*200+"px";
+  btn.style.top=Math.random()*200+"px";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},600);
+
+/* Falling petals */
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+  p.style.left=Math.random()*100+"vw";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),8000);
+},800);
+</script>
+
+</body>
+</html>
